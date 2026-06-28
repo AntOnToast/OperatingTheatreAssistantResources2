@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#078ca4" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="OTA Game" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Anton Vick OTA Knowledge Game</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <img src="logo.png" alt="Anton Vick Operating Theatre Assistant logo" class="logo" />
+      <div>
+        <h1>OTA Surgical Setup Knowledge Game</h1>
+        <p>Train, test, rate and improve operating theatre assistant readiness.</p>
+      </div>
+    </header>
+
+    <nav class="quick-actions" aria-label="Game controls">
+      <button id="homeBtn" class="secondary">Main Menu</button>
+      <button id="pauseBtn" class="secondary">Pause Activity</button>
+      <button id="siteBtn" class="secondary">Go to OTA Website</button>
+    </nav>
+
+    <main>
+      <section id="menu" class="panel active">
+        <h2>Main Game Menu</h2>
+        <div class="hero-grid">
+          <div>
+            <p class="lead">Answer randomised multiple-choice questions from your OTA surgical setup question bank. Correct answers earn rewards; wrong answers and timeouts reduce the score. Progress is saved locally on this device. Questions can be updated manually by editing questions.json.</p>
+            <div class="menu-buttons">
+              <button id="startBtn" class="primary">Start New Round</button>
+              <button id="resumeBtn" class="secondary">Resume Saved Round</button>
+              <button id="reviewBtn" class="secondary">Review Performance</button>
+            </div>
+          </div>
+          <div class="stat-card">
+            <h3>Current Knowledge Rating</h3>
+            <div id="ratingBig" class="rating-big">Not rated yet</div>
+            <p id="ratingSummary">Complete questions to build a performance profile.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="setup" class="panel">
+        <h2>Round Setup</h2>
+        <label>Questions in this round
+          <input id="roundSize" type="number" min="5" max="800" value="20" />
+        </label>
+        <label>Seconds per question
+          <input id="secondsPerQuestion" type="number" min="10" max="180" value="30" />
+        </label>
+        <label>Question mode
+          <select id="modeSelect">
+            <option value="all">All questions</option>
+            <option value="unseen">Prioritise unanswered questions</option>
+            <option value="missed">Focus on previous incorrect answers</option>
+          </select>
+        </label>
+        <div class="menu-buttons">
+          <button id="beginRoundBtn" class="primary">Begin</button>
+          <button class="secondary" data-goto="menu">Cancel</button>
+        </div>
+      </section>
+
+      <section id="game" class="panel">
+        <div class="game-head">
+          <div>
+            <span id="questionCounter" class="pill">Question 1 of 20</span>
+            <span id="scorePill" class="pill">Score: 0</span>
+            <span id="streakPill" class="pill">Streak: 0</span>
+          </div>
+          <div class="timer-wrap" aria-label="time remaining"><span id="timerText">30</span>s</div>
+        </div>
+        <progress id="progressBar" value="0" max="100"></progress>
+        <article class="question-card">
+          <h2 id="questionText">Question text</h2>
+          <div id="answers" class="answers"></div>
+          <div id="feedback" class="feedback" aria-live="polite"></div>
+        </article>
+        <div class="game-controls">
+          <button id="backBtn" class="secondary">Back</button>
+          <button id="forwardBtn" class="secondary">Forward</button>
+          <button id="nextBtn" class="primary">Next</button>
+        </div>
+      </section>
+
+      <section id="pause" class="panel">
+        <h2>Activity Paused</h2>
+        <p>Your current round is saved. Return when ready, go back to the menu, or open the OTA website.</p>
+        <div class="menu-buttons">
+          <button id="resumePausedBtn" class="primary">Resume Activity</button>
+          <button class="secondary" data-goto="menu">Return to Main Game Menu</button>
+          <button class="secondary siteLink">Go to https://operatingtheatreassistant.com.au</button>
+        </div>
+      </section>
+
+      <section id="results" class="panel">
+        <h2>Round Results</h2>
+        <div id="resultsGrid" class="results-grid"></div>
+        <div class="menu-buttons">
+          <button id="restartBtn" class="primary">Play Another Round</button>
+          <button class="secondary" data-goto="review">Review Progress</button>
+          <button class="secondary" data-goto="menu">Main Menu</button>
+        </div>
+      </section>
+
+      <section id="review" class="panel">
+        <h2>Performance Review</h2>
+        <div id="reviewStats" class="results-grid"></div>
+        <h3>Recent Answers</h3>
+        <div id="historyList" class="history"></div>
+        <div class="menu-buttons">
+          <button id="resetProgressBtn" class="danger">Reset Progress</button>
+          <button class="secondary" data-goto="menu">Back to Menu</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
